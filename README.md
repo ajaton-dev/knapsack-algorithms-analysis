@@ -1,80 +1,75 @@
-****# Knapsack Algorithms Analysis
+# Knapsack Algorithms Analysis
 
-Implementation and experimental performance analysis of the **0/1 Knapsack** and **Fractional Knapsack** problems: exhaustive search (DFS and BFS), dynamic programming, and greedy strategies, evaluated on the provided benchmark datasets.
+This project compares algorithms for the **0/1 Knapsack** and **Fractional Knapsack** problems using the benchmark instances in `data/`. The experiment runner loads an instance, invokes a registered algorithm through an isolated harness process, verifies its returned solution, and appends a result row to `results/`.
 
-## Context
+## Project context
 
 | | |
 |---|---|
-| **University** | USTHB, Bab-Ezzouar |
-| **Faculty** | Computer Science |
-| **Program** | SOFT.ENG-ING3 |
-| **Course** | Advanced Algorithms and Complexity, 2026/2027 |
-| **Supervisor** | Dr. D. Anane |
-| **Report deadline** | 17 December 2026, 10:00 AM |
+| University | USTHB, Bab-Ezzouar |
+| Faculty | Computer Science |
+| Program | SOFT.ENG-ING3 |
+| Course | Advanced Algorithms and Complexity, 2026/2027 |
+| Supervisor | Dr. D. Anane |
+
+## Algorithms in scope
+
+**0/1 Knapsack:** recursive DFS, iterative DFS, BFS, dynamic programming top-down, and dynamic programming bottom-up.
+
+**Fractional Knapsack:** greedy by highest profit, greedy by lowest weight, and greedy by highest profit-to-weight ratio.
+
+Algorithm implementations are contributed under `src/Algorithms/`. The directory's README describes the expected file layout and integration steps. Algorithms are not discoverable merely by adding a file: register each import path in `ALGORITHMS_01` or `ALGORITHMS_FRAC` in `src/common.py`.
+
+## Setup
+
+Requires Python 3.10 or newer and pytest for tests. The runner and harness use the Python standard library. The dataset files are not tracked in Git; obtain them as described in `data/README.md`.
+
+Create and activate a virtual environment, then install pytest if it is not already available:
+
+```powershell
+py -m venv .venv
+.\.venv\Scripts\Activate.ps1
+python -m pip install pytest
+```
+
+Run the test suite from the repository root:
+
+```powershell
+python -m pytest
+```
+
+## Algorithm contract
+
+Every module exposes `solve(weights, profits, capacity)` and must not mutate inputs, print, access files, or retain state between calls.
+
+- 0/1 algorithms return `(best_value, selected_indices)`, with sorted, zero-based indices.
+- Fractional algorithms return `(best_value, fractions)`, a mapping from zero-based indices to fractions in `(0, 1]`.
+
+See `src/common.py` for verifiers and the registry. See `src/Algorithms/README.md` for a template and detailed integration guidance.
+
+## Running experiments
+
+After the algorithm has been implemented and registered, run one or more algorithms. For example:
+
+```powershell
+python src/run_experiments.py --algo recursive_dfs --variant 01 --sizes 10 20 --per_family 5 --timeout 30 --repeats 3
+python src/run_experiments.py --algo greedy_ratio --variant frac --sizes 10 20 --dry_run
+```
+
+The runner validates algorithm names before running. `--resume` skips instance IDs already present in an algorithm's raw CSV. `--dry_run` lists selected workload sizes and estimated worst-case time without running solvers. Instance IDs selected per size are logged in `results/selected_instances_n<size>.txt`.
+
+## Outputs
+
+- `results/raw_<algorithm>.csv`: one flushed row per algorithm-instance run, including status, value, timing, memory, and verification.
+- `results/skipped.csv`: larger sizes skipped after the configured timeout/memory-error threshold.
+- `results/tables/` and `results/figures/`: reserved for generated analysis tables and plots when the analysis tool is available.
+
+Result files are generated locally and should not be committed unless the team explicitly decides to publish them. Dataset CSVs are likewise excluded from Git.
 
 ## Team
 
 | Member | Student ID | Responsibility |
 |---|---|---|
-| Ben Yahia Zakaria Abderrahim | 242431757316 | TBD |
-| Bouadma Mohamed Abderrahmane | 242431448608 | TBD |
-| Derouaz Youcef Islam | 242431707016 | TBD |
-
-## Project Scope
-
-**Part 1: 0/1 Knapsack**
-- Exhaustive search: recursive DFS, iterative DFS, iterative BFS
-- Dynamic programming: top-down (memoization), bottom-up (tabulation)
-
-**Part 2: Fractional Knapsack**
-- Greedy strategy 1: highest value first
-- Greedy strategy 2: lowest weight first
-- Greedy strategy 3: highest value-to-weight ratio first
-
-Every algorithm returns both the optimal value and the corresponding solution (selected items, and fractions for the fractional variant).
-
-**Experimental evaluation**
-- Execution time comparison across all algorithms and instance sizes
-- Verification of solutions against the reference results
-- Report of timeouts and resource limits (no estimated times)
-- Comparison of theoretical complexity and empirical behavior
-
-## Repository Structure
-```
-knapsack-algorithms-analysis/
-src/
-├── loader.py
-├── run_experiments.py
-└── exhaustive/
-    ├── recursive_dfs.py
-    ├── iterative_dfs.py
-    └── bfs.py       # Algorithms, dataset loader, and experiment runner
-├── data/       # Benchmark datasets (not tracked by Git, see data/README.md)
-├── results/    # Measurements, tables, and graphs
-├── report/     # Technical report
-└── README.md
-```
-## Getting Started
-
-> TBD once the code is written: Python version, required packages, and the commands to reproduce the experiments.
-
-## Experimental Setup
-
-> TBD: language and version, hardware, repetitions per measurement, and timeout policy. These will be identical for every comparison.
-
-## Results
-
-> TBD: tables and graphs are stored in `results/`, and the full analysis is in the report under `report/`.
-
-## Status
-
-- [ ] Recursive DFS
-- [ ] Iterative DFS
-- [ ] BFS
-- [ ] Dynamic programming, top-down
-- [ ] Dynamic programming, bottom-up
-- [ ] Greedy strategies (3)
-- [ ] Experiment runner
-- [ ] Results and graphs
-- [ ] Technical report
+| Ben Yahia Zakaria Abderrahim | 242431757316 | To be assigned |
+| Bouadma Mohamed Abderrahmane | 242431448608 | To be assigned |
+| Derouaz Youcef Islam | 242431707016 | To be assigned |
