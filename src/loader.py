@@ -34,6 +34,7 @@ def _data_files(n: int) -> tuple[pathlib.Path, pathlib.Path]:
     folder = DATA_DIR / folder_name
     return folder / f"instances_{file_suffix}", folder / f"items_{file_suffix}"
 
+
 def _required_int(value: str | None, field: str, instance_id: str) -> int:
     try:
         if value is None:
@@ -43,6 +44,7 @@ def _required_int(value: str | None, field: str, instance_id: str) -> int:
         raise ValueError(
             f"Instance {instance_id!r} has a non-integer {field}: {value!r}"
         ) from error
+
 
 def _open_csv(
     path: pathlib.Path, required_columns: set[str]
@@ -57,6 +59,7 @@ def _open_csv(
             f"{', '.join(sorted(missing_columns))}"
         )
     return handle, reader
+
 
 #! --- !#
 def load_instances(
