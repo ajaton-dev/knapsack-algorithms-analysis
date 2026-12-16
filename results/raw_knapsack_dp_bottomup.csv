@@ -1,0 +1,11 @@
+algo,variant,instance_id,family,n,capacity,status,value,time_s,peak_mem_mb,repeats_done,verified,error,selected
+knapsack_dp_bottomup,01,KB000001,uncorrelated,10,2382,ok,3310,0.002505900018149987,0.5021514892578125,1,True,,0 2 4 7 9
+knapsack_dp_bottomup,01,KB000101,weakly_correlated,10,3220,ok,3105,0.0029811999993398786,0.792755126953125,1,True,,0 4 6 7 9
+knapsack_dp_bottomup,01,KB000201,strongly_correlated,10,2320,ok,3112,0.002268599986564368,0.6084384918212891,1,True,,1 2 3 4 5 6 8 9
+knapsack_dp_bottomup,01,KB000301,subset_sum,10,1911,ok,1911,0.001788900000974536,0.43344879150390625,1,True,,0 1 2 4 7 8
+knapsack_dp_bottomup,01,KB000401,inverse_strongly_correlated,10,2537,ok,2130,0.0023997999960556626,0.42412567138671875,1,True,,0 1 7 9
+knapsack_dp_bottomup,01,KB000501,almost_equal_weights,10,2986,ok,3712,0.0027569999801926315,0.5513458251953125,1,True,,0 1 2 7 9
+knapsack_dp_bottomup,01,KB000601,multiple_optima,10,240,ok,2890,0.00022300001000985503,0.032501220703125,1,True,,0 1 2 3 4
+knapsack_dp_bottomup,01,KB000701,greedy_trap,10,996,ok,996,0.0005759000196121633,0.096405029296875,1,True,,1 2
+knapsack_dp_bottomup,01,KB000801,small_capacity,10,288,ok,1288,0.00013669999316334724,0.03143310546875,1,True,,1 4
+knapsack_dp_bottomup,01,KB000901,large_capacity,10,6363,ok,4756,0.0062929999839980155,1.7158775329589844,1,True,,1 2 3 4 5 6 7 8 9
