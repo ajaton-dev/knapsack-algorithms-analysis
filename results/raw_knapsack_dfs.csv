@@ -1,0 +1,4 @@
+algo,variant,instance_id,family,n,capacity,status,value,time_s,peak_mem_mb,repeats_done,verified,error,selected
+knapsack_dfs,01,KB000001,uncorrelated,10,2382,ok,3310,6.089999806135893e-05,0.00090789794921875,1,True,,0 2 4 7 9
+knapsack_dfs,01,KB001001,uncorrelated,20,4060,ok,8037,0.036272099998313934,0.010072708129882812,1,True,,2 3 4 5 7 8 9 10 11 12 13 18 19
+knapsack_dfs,01,KB002001,uncorrelated,30,8362,timeout,,,,0,,timed run exceeded timeout of 60.0 seconds,

@@ -1,0 +1,13 @@
+algo,n,reason
+knapsack_dfs,50,1 timeouts/memory errors reached threshold 1 at n=30
+knapsack_dfs,75,1 timeouts/memory errors reached threshold 1 at n=30
+knapsack_dfs,100,1 timeouts/memory errors reached threshold 1 at n=30
+knapsack_dfs,150,1 timeouts/memory errors reached threshold 1 at n=30
+knapsack_dfs,250,1 timeouts/memory errors reached threshold 1 at n=30
+knapsack_dfs,400,1 timeouts/memory errors reached threshold 1 at n=30
+knapsack_dfs,650,1 timeouts/memory errors reached threshold 1 at n=30
+knapsack_dfs,1000,1 timeouts/memory errors reached threshold 1 at n=30
+knapsack_dfs,1600,1 timeouts/memory errors reached threshold 1 at n=30
+knapsack_dfs,2500,1 timeouts/memory errors reached threshold 1 at n=30
+knapsack_dfs,4000,1 timeouts/memory errors reached threshold 1 at n=30
+knapsack_dfs,10000,1 timeouts/memory errors reached threshold 1 at n=30
