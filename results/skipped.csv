@@ -1,0 +1,15 @@
+algo,n,reason
+knapsack_dp_topdown,400,14 timeouts/memory errors reached threshold 3 at n=250
+knapsack_dp_topdown,650,14 timeouts/memory errors reached threshold 3 at n=250
+knapsack_dp_topdown,1000,14 timeouts/memory errors reached threshold 3 at n=250
+knapsack_dp_topdown,1600,14 timeouts/memory errors reached threshold 3 at n=250
+knapsack_dp_topdown,2500,14 timeouts/memory errors reached threshold 3 at n=250
+knapsack_dp_topdown,4000,14 timeouts/memory errors reached threshold 3 at n=250
+knapsack_dp_topdown,10000,14 timeouts/memory errors reached threshold 3 at n=250
+knapsack_dp_bottomup,400,3 timeouts/memory errors reached threshold 3 at n=250
+knapsack_dp_bottomup,650,3 timeouts/memory errors reached threshold 3 at n=250
+knapsack_dp_bottomup,1000,3 timeouts/memory errors reached threshold 3 at n=250
+knapsack_dp_bottomup,1600,3 timeouts/memory errors reached threshold 3 at n=250
+knapsack_dp_bottomup,2500,3 timeouts/memory errors reached threshold 3 at n=250
+knapsack_dp_bottomup,4000,3 timeouts/memory errors reached threshold 3 at n=250
+knapsack_dp_bottomup,10000,3 timeouts/memory errors reached threshold 3 at n=250
