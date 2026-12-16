@@ -1,4 +1,4 @@
-# Knapsack Algorithms Analysis
+****# Knapsack Algorithms Analysis
 
 Implementation and experimental performance analysis of the **0/1 Knapsack** and **Fractional Knapsack** problems: exhaustive search (DFS and BFS), dynamic programming, and greedy strategies, evaluated on the provided benchmark datasets.
 
