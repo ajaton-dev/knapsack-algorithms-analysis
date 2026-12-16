@@ -29,6 +29,7 @@ from typing import Any
 # cannot prevent the rest of the project from loading.
 ALGORITHMS_01: dict[str, str] = {
     "knapsack_dfs": "Algorithms.knapsack_dfs",
+    "knapsack_dfs": "Algorithms.knapsack_dfs_iterative",
     "knapsack_bfs": "Algorithms.knapsack_bfs",
     "knapsack_dp_topdown": "Algorithms.knapsack_dp_topdown",
     "knapsack_dp_bottomup": "Algorithms.knapsack_dp_bottomup",
