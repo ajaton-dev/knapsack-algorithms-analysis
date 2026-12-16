@@ -28,17 +28,16 @@ from typing import Any
 # never imports algorithm modules, so an unfinished teammate implementation
 # cannot prevent the rest of the project from loading.
 ALGORITHMS_01: dict[str, str] = {
-    # "recursive_dfs": "Algorithms.recursive_dfs",
-    # "iterative_dfs": "Algorithms.iterative_dfs",
-    # "bfs": "Algorithms.bfs",
-    # "dp_topdown": "Algorithms.dp_topdown",
-    # "dp_bottomup": "Algorithms.dp_bottomup",
+    "knapsack_dfs": "Algorithms.knapsack_dfs",
+    "knapsack_bfs": "Algorithms.knapsack_bfs",
+    "knapsack_dp_topdown": "Algorithms.knapsack_dp_topdown",
+    "knapsack_dp_bottomup": "Algorithms.knapsack_dp_bottomup",
 }
 
 ALGORITHMS_FRAC: dict[str, str] = {
-    # "greedy_value": "Algorithms.greedy_value",
-    # "greedy_weight": "Algorithms.greedy_weight",
-    # "greedy_ratio": "Algorithms.greedy_ratio",
+    "knapsack_fractional_highest_value": "Algorithms.knapsack_fractional_highest_value",
+    "knapsack_fractional_lowest_weight": "Algorithms.knapsack_fractional_lowest_weight",
+    "knapsack_fractional_ratio": "Algorithms.knapsack_fractional_ratio",
 }
 
 
