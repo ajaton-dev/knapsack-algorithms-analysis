@@ -1,49 +1,89 @@
 # Algorithm contributions
 
-Add each algorithm as a Python module in this directory (or a descriptive subdirectory). Every module must expose `solve(weights, profits, capacity)` and return the result shape for its variant:
+Each 0/1 or Fractional Knapsack implementation is a Python module in this directory. Every module must expose:
 
-- **0/1:** `(best_value, selected_indices)`, where the selected item indices are sorted, zero-based Python integers.
-- **Fractional:** `(best_value, fractions)`, where `fractions` maps zero-based indices to values in `(0, 1]` and contains no zero-fraction entries.
-
-Example module layout:
-
-```text
-src/Algorithms/
-  recursive_dfs.py
-  iterative_dfs.py
-  bfs.py
-  dp_topdown.py
-  dp_bottomup.py
-  greedy_value.py
-  greedy_weight.py
-  greedy_ratio.py
+```python
+solve(weights, profits, capacity)
 ```
 
-Register each module in `src/common.py`. Registry paths are import paths relative to `src`, for example:
+The implementation must not mutate `weights` or `profits`, read files, print output, time itself, or retain state between calls. A memo table or cache may be created inside `solve`.
+
+## Registered modules
+
+| Variant | Registered name | Module |
+|---|---|---|
+| 0/1 | `knapsack_dfs` | `knapsack_dfs.py` |
+| 0/1 | `knapsack_dfs_iterative` | `knapsack_dfs_iterative.py` |
+| 0/1 | `knapsack_bfs` | `knapsack_bfs.py` |
+| 0/1 | `knapsack_dp_topdown` | `knapsack_dp_topdown.py` |
+| 0/1 | `knapsack_dp_bottomup` | `knapsack_dp_bottomup.py` |
+| Fractional | `knapsack_fractional_highest_value` | `knapsack_fractional_highest_value.py` |
+| Fractional | `knapsack_fractional_lowest_weight` | `knapsack_fractional_lowest_weight.py` |
+| Fractional | `knapsack_fractional_ratio` | `knapsack_fractional_ratio.py` |
+
+## Return contracts
+
+### 0/1 Knapsack
+
+Return:
+
+```python
+(best_value, selected_indices)
+```
+
+- `best_value` is an integer.
+- `selected_indices` is a sorted list of unique, zero-based item indices.
+- Duplicate indices and out-of-range indices are invalid.
+
+### Fractional Knapsack
+
+Return:
+
+```python
+(best_value, fractions)
+```
+
+- `best_value` is a numeric value.
+- `fractions` is a dictionary mapping zero-based item indices to fractions in `(0, 1]`.
+- Zero-fraction entries are unnecessary and should not be included.
+
+## Registration
+
+Register a module in `src/common.py` using the exact import path relative to `src`:
 
 ```python
 ALGORITHMS_01 = {
-    "recursive_dfs": "Algorithms.recursive_dfs",
-    "iterative_dfs": "Algorithms.iterative_dfs",
-    "bfs": "Algorithms.bfs",
-    "dp_topdown": "Algorithms.dp_topdown",
-    "dp_bottomup": "Algorithms.dp_bottomup",
+    "knapsack_dfs": "Algorithms.knapsack_dfs",
+    # Add other 0/1 implementations here.
 }
 
 ALGORITHMS_FRAC = {
-    "greedy_value": "Algorithms.greedy_value",
-    "greedy_weight": "Algorithms.greedy_weight",
-    "greedy_ratio": "Algorithms.greedy_ratio",
+    "knapsack_fractional_ratio": "Algorithms.knapsack_fractional_ratio",
+    # Add other fractional implementations here.
 }
 ```
 
-Keep the capitalization consistent in filenames and registry paths; GitHub/Linux imports are case-sensitive. The project currently uses `src/Algorithms/`, with a capital `A`.
+Use the same capitalization in filenames and registry paths. This project uses `src/Algorithms/`, with a capital `A`; Linux and GitHub imports are case-sensitive.
 
-The runner loads benchmark instances and the harness invokes the registered `solve` function with fresh weights/profits lists and the capacity. Algorithm code must not read dataset files, print, mutate inputs, time itself, or keep state between calls. Use `src/check_contract.py` and `python -m pytest` from the repository root to check the interface. Once registered, run experiments from the repository root, for example:
+## Validation and execution
+
+Run the contract and project tests from the repository root:
 
 ```powershell
-python src/run_experiments.py --algo recursive_dfs --variant 01 --sizes 10 --per_family 2
-python src/run_experiments.py --algo greedy_ratio --variant frac --sizes 10 --per_family 2
+python src/check_contract.py
+python -m pytest
 ```
 
-Raw result CSVs are written to `results/raw_<algorithm>.csv`; do not hard-code output paths in solver modules.
+Once registered, run a small 0/1 experiment:
+
+```powershell
+python src/run_experiments.py --algo knapsack_dfs --variant 01 --sizes 10 --per_family 2
+```
+
+Or a fractional experiment:
+
+```powershell
+python src/run_experiments.py --algo knapsack_fractional_ratio --variant frac --sizes 10 --per_family 2
+```
+
+The runner writes raw results to `results/raw_<registered_name>.csv`. Solver modules must not hard-code output paths.
