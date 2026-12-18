@@ -125,10 +125,11 @@ The inputs must not be mutated or read from files, and each module must not prin
 
 `src/common.py` verifies feasibility and value consistency. It verifies correctness of a returned solution, but not the optimality of a solution against an independent oracle.
 
+
 ## Team
 
-| Member | Student ID | Responsibility |
-|---|---|---|
-| Ben Yahia Zakaria Abderrahim | 242431757316 | Experiment framework, benchmarking, results analysis, and report preparation |
-| Bouadma Mohamed Abderrahmane | 242431448608 | Algorithm design and implementation |
-| Derouaz Youcef Islam | 242431707016 | Algorithm design and implementation |
+| Member | Student ID | GitHub account | Responsibility |
+|---|---|---|---|
+| Ben Yahia Zakaria Abderrahim | 242431757316 | ajaton-dev | Experiment framework, benchmarking, results analysis, and report preparation |
+| Bouadma Mohamed Abderrahmane | 242431448608 | abdoummm |  Algorithm design and implementation |
+| Derouaz Youcef Islam | 242431707016 | youcefdr2006-lgtm | Algorithm design and implementation |
